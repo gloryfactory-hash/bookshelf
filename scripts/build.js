@@ -309,7 +309,7 @@ for (const site of sites) {
         about: { '@type': 'Person', name: site.author, ...(site.role ? { jobTitle: site.role } : {}) } }) + '</script>' : ''))
     // 자바스크립트 없이 읽는 검색엔진을 위한 책 목록(화면에는 보이지 않는다)
     .replace('</body>', () => '<noscript><nav aria-label="전체 작품 목록"><h2>' + esc(site.author) + ' 전체 작품</h2><ul>' +
-      list.slice().sort((a, b) => b.y - a.y || a.title.localeCompare(b.title, 'ko')).map(b => `<li><a href="${esc(keyOf(b))}/">${esc(b.title)}</a> (${esc(b.tgt)}, ${b.y})</li>`).join('') + '</ul></nav>' +
+      list.slice().sort(newestFirst).map(b => `<li><a href="${esc(keyOf(b))}/">${esc(b.title)}</a> (${esc(b.tgt)}, ${b.y})</li>`).join('') + '</ul></nav>' +
       (pages.length ? '<nav aria-label="학년·주제로 찾기"><h2>학년·주제로 찾기</h2><ul>' + pages.map(pg => `<li><a href="${esc(pg.p)}/">${esc(pg.h)}</a> (${pg.books.length}권)</li>`).join('') + '</ul></nav>' : '') + '</noscript>\n</body>')));
   const noOg = [];
   for (const b of list) {
@@ -386,7 +386,7 @@ for (const site of sites) {
   }
   // 새 책 소식 소개 쪽 (2026-11-11, 시안 시안/새책소식_v1/). 부부작당 공용 소식, 단추는 스티비 구독 화면으로
   {
-    const recent = [...list].sort((a, b) => String(b.y).localeCompare(String(a.y))).slice(0, 4);
+    const recent = [...list].sort(newestFirst).slice(0, 4);
     // sites/<slug>.json의 newsCovers(책 ID, 자리 순서: 왼쪽 뒤·가운데 뒤·오른쪽·맨 앞)가 있으면 그대로, 없으면 최근 책 4권
     const order = site.newsCovers ? site.newsCovers.map(id => { const b = list.find(x => x.id === id || x.isbn === id); if (!b) throw new Error(`newsCovers의 ${id} 책이 없습니다`); return b; })
       : [1, 0, 2, 3].map(i => recent[i]).filter(Boolean);

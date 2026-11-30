@@ -38,7 +38,7 @@ const KW = SITE.keywords.map((k, i) => [k, i, ALL.filter(b => b.kw.includes(k)).
 const NEWEST = Math.max(...ALL.map(b => b.y));
 // 진열대 순서: 최근 책(최신순)을 앞에, 그 뒤에 나머지 대표작(최신순). 첫 화면 가운데는 가장 최근 책.
 // recentCount가 있으면 최근 n권, 없으면 최근 recentYears년.
-const newestFirst = (a, b) => b.y - a.y || a.title.localeCompare(b.title, 'ko');
+const newestFirst = (a, b) => b.y - a.y || (/^y\d+$/.test(b.id) && /^y\d+$/.test(a.id) ? b.id.slice(1) - a.id.slice(1) : 0) || a.title.localeCompare(b.title, 'ko'); // 같은 해에는 YES24 상품 번호가 큰(늦게 나온) 책부터 (2026-11-30)
 const RECENT = SITE.recentCount ? ALL.slice().sort(newestFirst).slice(0, SITE.recentCount)
   : ALL.filter(b => b.y > NEWEST - (SITE.recentYears || 2)).sort(newestFirst);
 let BOOKS = [...RECENT, ...ALL.filter(b => b.feat && !RECENT.includes(b)).sort(newestFirst)];

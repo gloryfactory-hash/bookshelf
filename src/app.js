@@ -349,8 +349,8 @@ $('q').addEventListener('input', e => { F.q = e.target.value.trim(); renderLib()
 $('sort').addEventListener('change', e => { F.sort = e.target.value; renderLib(); });
 function sorter(a, b) {
   if (F.sort === 'title') return a.title.localeCompare(b.title, 'ko');
-  if (F.sort === 'old') return a.y - b.y || a.title.localeCompare(b.title, 'ko');
-  return b.y - a.y || a.title.localeCompare(b.title, 'ko');
+  if (F.sort === 'old') return a.y - b.y || newestFirst(b, a);
+  return newestFirst(a, b);
 }
 function cardFor(b) {
   const c = el('button', 'card'); c.dataset.id = b.id;

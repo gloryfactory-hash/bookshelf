@@ -64,7 +64,8 @@
       { "book": "9791167552921", "path": "수업/출판사/푸하하달리기클럽", "href": "https://woorischool.co.kr/board/resources/56", "meta": "독후 활동지 교사용·학생용 · 출판사 자료실" },
       { "book": "9791167553416", "path": "수업/출판사/푸하하여름", "href": "https://image.aladin.co.kr/product/ProductDoc/2025/BookGuide_369325954.pdf", "meta": "독후 활동지 · PDF", "label": "교사용", "more": [{ "path": "수업/출판사/푸하하여름-학생용", "href": "https://image.aladin.co.kr/product/ProductDoc/2025/BookReport_369325954.pdf", "label": "학생용" }] },
       { "book": "9791175140097", "path": "수업/출판사/귀신을만나는", "href": "http://www.visionbp.co.kr/bbs/board.php?tbl=news&mode=VIEW&num=115", "meta": "독서 지도안·독후 활동지 · 출판사 누리집" },
-      { "book": "9791167031884", "path": "수업/출판사/사실은불안하기때문이야", "href": "https://image.aladin.co.kr/product/ProductDoc/2026/BookReport_386605729.pdf", "meta": "독후 활동지 · PDF" }
+      { "book": "9791167031884", "path": "수업/출판사/사실은불안하기때문이야", "href": "https://image.aladin.co.kr/product/ProductDoc/2026/BookReport_386605729.pdf", "meta": "독후 활동지 · PDF" },
+      { "book": "9791170289401", "path": "수업/출판사/기묘한분식집", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/220701_56001.pdf", "meta": "독서 활동지 · PDF" }
     ],
     "fee": "강연료는 기관 기준에 맞춰 문의 주시면 안내해 드려요.",
     "other": { "name": "김민성", "url": "https://kimms.kr/" }

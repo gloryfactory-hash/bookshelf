@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>선생님께 · {{AUTHOR}} 작가 활동지·강연·소식</title>
+{{OG}}
+<meta name="description" content="{{AUTHOR}} 작가의 책으로 수업하실 선생님·사서를 위한 쪽. 독서 활동지, 작가 초청 강연 문의, 새 책·새 활동지 소식을 한곳에 모았어요.">
+<style>
+/* 선생님께 쪽 (2026-12-01, 서가 회의록 "'선생님께' 쪽 회의"). build.js가 sites/<slug>.json의 materials·about·teacher로 채운다.
+   인스타 프로필 링크 쪽(ig.html)과 같은 집안: 페이퍼로지, 이름표 꿀색, 크림 바탕 없음. 학교 컴퓨터로도 많이 보니 컴퓨터에서는 넓게 */
+@font-face{font-family:'Paperozi';src:url('../assets/fonts/Paperlogy-5Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('../assets/fonts/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Paperozi';src:url('../assets/fonts/Paperlogy-9Black.woff2') format('woff2');font-weight:900;font-display:swap}
+:root{
+  --paper:#EDF0EE; --sheet:#FFFFFF; --ink:#1E2421; --muted:#5E6661; --hair:rgba(30,36,33,.14);
+  --orange:#e3a03e; --orange-on:#3a2206; --orange-deep:#9c5a26; --green:#2d8a50; --green-deep:#2f6e4c;
+  --chip:rgba(227,160,62,.14); --shadow:40,48,44;
+  --fs-1:12px; --fs-2:14px; --fs-3:16.5px; --fs-4:22px; --fs-5:34px;
+  --sans:'Paperozi','Pretendard',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#171B19; --sheet:#1F2522; --ink:#E9ECE9; --muted:#A2AAA5; --hair:rgba(233,236,233,.16); --shadow:0,0,0;
+  --orange-deep:#E3A03E; --green-deep:#86C6A2; --chip:rgba(227,160,62,.16); color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#171B19; --sheet:#1F2522; --ink:#E9ECE9; --muted:#A2AAA5; --hair:rgba(233,236,233,.16); --shadow:0,0,0;
+  --orange-deep:#E3A03E; --green-deep:#86C6A2; --chip:rgba(227,160,62,.16); color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:500;-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.5}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;font-size:var(--fs-2);font-weight:700}
+.brand i{font-style:normal;background:var(--orange);color:var(--orange-on);padding:3px 10px 4px;border-radius:999px}
+.top a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover){.top a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}}
+
+h1{font-size:var(--fs-5);font-weight:900;line-height:1.2;margin:28px 0 10px;letter-spacing:0}
+.lead{font-size:var(--fs-3);color:var(--muted);margin:0 0 20px;max-width:34em;text-wrap:balance}
+.jump{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.jump a{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;border:1.5px solid var(--hair);border-radius:8px;text-decoration:none;font-weight:700;font-size:var(--fs-3);background:var(--sheet)}
+@media (hover:hover){.jump a:hover{border-color:var(--orange-deep);color:var(--orange-deep);background:var(--chip)}}
+.jump a:active{background:var(--chip)}
+
+section{scroll-margin-top:16px}
+h2{font-size:var(--fs-4);font-weight:900;margin:44px 0 6px;display:flex;align-items:center;gap:10px}
+h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--orange);flex:none}
+.sub{font-size:var(--fs-3);color:var(--muted);margin:0 0 16px}
+h3{font-size:var(--fs-2);font-weight:700;color:var(--muted);margin:20px 0 8px}
+
+/* 활동지 */
+.sheets{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sh{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:12px 14px;background:var(--sheet);border-radius:12px;text-decoration:none;min-height:96px;box-shadow:0 1px 0 var(--hair)}
+.sh img{width:64px;height:auto;border-radius:2px;box-shadow:0 6px 14px -8px rgba(var(--shadow),.6)}
+.sh b{display:block;font-size:var(--fs-3);font-weight:700;line-height:1.35}
+.sh .m{display:block;font-size:var(--fs-2);color:var(--muted);margin-top:3px}
+.sh .go{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:var(--fs-2);font-weight:700;color:var(--orange-deep)}
+.sh .go svg{flex:none}
+@media (hover:hover){.sh:hover b{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}}
+.sh:active{background:var(--chip)}
+.free{font-size:var(--fs-2);color:var(--muted);margin:12px 0 0}
+
+/* 작가 초청 */
+.talk{background:var(--sheet);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--hair)}
+.talk>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.tin{padding:18px}
+.tin>p{margin:0 0 14px;font-size:var(--fs-3)}
+.topics{list-style:none;margin:0;padding:0}
+.topics li{padding:12px 0;border-top:1px solid var(--hair)}
+.topics .for{display:inline-block;font-size:var(--fs-2);font-weight:700;color:var(--orange-deep);margin-bottom:2px}
+.topics b{display:block;font-size:var(--fs-3);font-weight:700;line-height:1.4}
+.topics span{display:block;font-size:var(--fs-2);color:var(--muted);margin-top:2px}
+.career{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:var(--fs-2);color:var(--muted)}
+.career summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.career ul{margin:0;padding:0 0 4px 18px}
+.career li+li{margin-top:2px}
+.ask{margin-top:4px;padding:14px 16px;border-radius:10px;background:var(--chip);font-size:var(--fs-2)}
+.ask p{margin:0}
+.ask p+p{margin-top:6px}
+.acts{display:grid;gap:8px;margin:14px 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:var(--fs-3);font-family:inherit;transition:background-color .2s,border-color .2s,color .2s;cursor:pointer}
+.btn.fill{background:var(--orange);color:var(--orange-on);border:0}
+.btn.line{border:1.5px solid var(--hair);color:var(--ink);background:transparent}
+.btn small{font-size:var(--fs-2);font-weight:500}
+@media (hover:hover){.btn.fill:hover{background:color-mix(in srgb,var(--orange) 86%,#000)}.btn.line:hover{border-color:var(--orange-deep);color:var(--orange-deep);background:var(--chip)}}
+.btn.line:active{background:var(--chip)}
+.btn.fill:active{background:color-mix(in srgb,var(--orange) 86%,#000)}
+.btn.copied{border-color:var(--orange-deep);color:var(--orange-deep)}
+
+/* 소식 */
+.news{background:var(--sheet);border-radius:14px;padding:18px;box-shadow:0 1px 0 var(--hair)}
+.news p{margin:0 0 14px;font-size:var(--fs-3)}
+
+/* 학급 문고 */
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.grades a{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border:1.5px solid var(--hair);border-radius:8px;text-decoration:none;font-weight:700;font-size:var(--fs-3);background:var(--sheet)}
+.grades a span{font-size:var(--fs-2);font-weight:500;color:var(--muted)}
+@media (hover:hover){.grades a:hover{border-color:var(--orange-deep);color:var(--orange-deep);background:var(--chip)}}
+.grades a:active{background:var(--chip)}
+
+.other{margin:36px 0 0;font-size:var(--fs-3);text-align:center}
+.other a{color:var(--green-deep);text-decoration:underline;text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center}
+.sign{font-size:var(--fs-2);color:var(--muted);text-align:center;margin:20px 0 0}
+
+@media (max-width:699px){.lead,.tin>p,.news p,.sub{font-size:18px}}
+@media (min-width:700px){
+  h1{font-size:48px}
+  .jump{grid-template-columns:repeat(4,1fr)}
+  .sheets{grid-template-columns:1fr 1fr}
+  .talk>img{aspect-ratio:2.4/1;object-position:50% 35%}
+  .tin{padding:22px 24px}
+  .acts{grid-template-columns:1fr 1fr}
+  .grades{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="brand"><i>{{AUTHOR}} 작가</i></span>
+  <a href="../">{{AUTHOR}} 서가 →</a>
+</header>
+
+<h1>선생님께</h1>
+<p class="lead">{{AUTHOR}} 작가의 책으로 교실과 도서관에서 수업하실 수 있게 활동지와 강연 안내를 모았어요.</p>
+<nav class="jump" aria-label="이 쪽 바로가기">
+  <a href="#sheets">활동지</a>
+  <a href="#talk">작가 초청</a>
+  <a href="#news">소식 받기</a>
+  <a href="#shelf">학급 문고</a>
+</nav>
+
+<section id="sheets" aria-labelledby="hSheets">
+<h2 id="hSheets"><span class="dot" aria-hidden="true"></span>독서 활동지</h2>
+<p class="sub">책마다 선생님 안내문이 함께 들어 있어요.</p>
+{{SHEETS}}
+<p class="free">학교·도서관 수업에 자유롭게 쓰시고, 필요한 만큼 인쇄하셔도 돼요.</p>
+</section>
+
+<section id="talk" aria-labelledby="hTalk">
+<h2 id="hTalk"><span class="dot" aria-hidden="true"></span>작가 초청</h2>
+<p class="sub">학교·도서관 작가와의 만남, 북토크, 학부모·교사 연수</p>
+{{TALK}}
+</section>
+
+<section id="news" aria-labelledby="hNews">
+<h2 id="hNews"><span class="dot" aria-hidden="true"></span>새 책·새 활동지 소식</h2>
+<div class="news">
+  <p>새 책이 나오거나 새 활동지가 생기면 메일로 알려 드려요. 언제든 그만 받을 수 있어요.</p>
+  <a class="btn fill" href="{{STIBEE}}" rel="noopener">소식 받기 <small>메일 주소만</small></a>
+</div>
+</section>
+
+<section id="shelf" aria-labelledby="hShelf">
+<h2 id="hShelf"><span class="dot" aria-hidden="true"></span>학급 문고 고르기</h2>
+<p class="sub">어린이·청소년 책 {{BOOK_N}}권을 학년과 주제로 찾아볼 수 있어요.</p>
+{{GRADES}}
+</section>
+
+{{OTHER}}
+<p class="sign">부부작당 · {{AUTHOR}}</p>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  var t = b.innerHTML;
+  b.addEventListener('click', function () {
+    var v = b.getAttribute('data-copy');
+    var done = function () { b.classList.add('copied'); b.textContent = '메일 주소를 복사했어요'; setTimeout(function () { b.classList.remove('copied'); b.innerHTML = t; }, 2400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () { prompt('이 메일 주소를 복사하세요', v); });
+    else prompt('이 메일 주소를 복사하세요', v);
+  });
+});
+</script>
+</body>
+</html>

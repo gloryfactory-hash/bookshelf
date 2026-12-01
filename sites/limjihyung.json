@@ -39,6 +39,13 @@
     "past": ["9791194755012"],
     "other": "김민성"
   },
+  "teacher": {
+    "extra": [
+      { "book": "9788968971464", "path": "onemore/dl/sheet", "meta": "수업 활동지 · 교사용 해설은 책 소개 쪽에" }
+    ],
+    "fee": "강연료는 기관 기준에 맞춰 문의 주시면 안내해 드려요.",
+    "other": { "name": "김민성", "url": "https://kimms.kr/" }
+  },
   "url": "https://limjh.kr/",
   "verify": { "naver": "698a70416fc70b05fec9928d02260499a7171e4e" },
   "about": {

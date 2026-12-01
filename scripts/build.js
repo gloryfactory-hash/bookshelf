@@ -380,7 +380,7 @@ for (const site of sites) {
   }
   // 검색엔진에 알리는 파일: sitemap.xml(첫 화면 + 책 주소 전부), robots.txt, 없는 주소 화면 404.html
   if (URL0) {
-    const urls = [URL0, URL0 + 'news/', ...pages.map(pg => URL0 + encodeURI(pg.p) + '/'), ...list.map(b => URL0 + keyOf(b) + '/')];
+    const urls = [URL0, URL0 + 'news/', ...(site.teacher ? [URL0 + 'teacher/'] : []), ...pages.map(pg => URL0 + encodeURI(pg.p) + '/'), ...list.map(b => URL0 + keyOf(b) + '/')];
     fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => `<url><loc>${esc(u)}</loc></url>`).join('\n') + '\n</urlset>\n');
     fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /talk/\nDisallow: /guestbook/admin/\nDisallow: /api/\n${[...new Set(mats.map(m => m.path.split('/')[0]))].map(t => `Disallow: /${encodeURI(t)}/\n`).join('')}Sitemap: ${URL0}sitemap.xml\n`);
   }
@@ -428,6 +428,43 @@ for (const site of sites) {
       .replace('{{NOW}}', () => nowHtml).replace('{{PAST}}', () => pastHtml)
       .replace('{{LJ_NAME}}', () => esc(site.author)).replace('{{LJ}}', () => ljHtml).replace('{{OTHER}}', () => otherHtml)
       .replace('{{YOUTUBE}}', () => esc(CH.youtube))));
+  }
+  // 선생님께 쪽 (2026-12-01, 회의록 "'선생님께' 쪽 회의"): <서가>/teacher/. 영상 설명란·채널 링크·인스타가 가리킬 교사·사서용 한 쪽.
+  //   활동지는 materials에서 저절로 모으고(학년별), sites/<slug>.json의 teacher로 덧붙인다:
+  //   teacher: { extra: [{ book, path(서가 안 주소), meta }] 랜딩 안 활동지 등, fee: 강연료 한 줄, news: 스티비 주소(없으면 channel.json news),
+  //              other: { name, url } 맨 아래 다른 작가 한 줄 }. 강연 주제·문의는 about.talks·about.contact 그대로.
+  if (site.teacher) {
+    const T = site.teacher, arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    const items = [...mats.map(m => ({ book: m.book, path: m.path, meta: m.meta || (m.href ? '수업 영상·활동지 · 구글 드라이브' : '') })), ...(T.extra || [])].map(m => {
+      const b = list.find(x => x.isbn === m.book || x.id === m.book); if (!b) throw new Error('선생님께 활동지의 책을 못 찾음: ' + m.book);
+      const p = String(m.path).replace(/^\/+|\/+$/g, '');
+      if (!fs.existsSync(path.join(out, ...p.split('/'))) && !fs.existsSync(path.join(ROOT_EXTRAS, site.slug, ...p.split('/')))) throw new Error('선생님께 활동지 주소가 없음: ' + p);
+      return { b, p, meta: m.meta || '' };
+    });
+    const tg = vocab.targets, groups = tg.map(t => [t, items.filter(i => i.b.tgt === t.name)]).filter(([, a]) => a.length);
+    const sheetsHtml = groups.map(([t, a]) => (groups.length > 1 ? `<h3>${esc(t.label)}</h3>` : '') + '<ul class="sheets">' + a.map(({ b, p, meta }) =>
+      `<li><a class="sh" href="../${encodeURI(p)}/"><img src="../covers/${b.id}-s.webp?v=${VER}" alt="" width="64" loading="lazy"><div><b>${esc(b.title)}</b><span class="m">${esc(meta)}</span><span class="go">활동지 받기 ${arrow}</span></div></a></li>`).join('') + '</ul>').join('');
+    const ab = site.about || {}, ct = ab.contact || {}, tp = photo.talk[0];
+    const talkHtml = `<div class="talk">${tp ? `<img src="../assets/${tp.file}?v=${VER}" alt="${esc(tp.alt || '')}" width="${tp.w}" height="${tp.h}" loading="lazy">` : ''}<div class="tin">` +
+      (ab.talkIntro ? `<p>${esc(ab.talkIntro)}</p>` : '') +
+      `<div class="ask">${T.fee ? `<p>${esc(T.fee)}</p>` : ''}<p>문의에 학교·기관 이름, 대상 학년과 인원, 원하시는 날짜와 시간을 적어 주시면 빨리 답할 수 있어요.</p></div>` +
+      '<div class="acts">' + (ct.form ? `<a class="btn fill" href="${esc(ct.form)}" rel="noopener">강연 문의 남기기 <small>구글 폼</small></a>` : '') +
+      (ct.email ? `<button class="btn ${ct.form ? 'line' : 'fill'}" type="button" data-copy="${esc(ct.email)}">메일 주소 복사 <small>${esc(ct.email)}</small></button>` : '') + '</div>' +
+      '<ul class="topics">' + (ab.talks || []).map(t => { const bk = [...(t.series || []).map(s => `「${s}」 시리즈`), ...(t.books || []).map(s => `『${s}』`)];
+        return `<li><span class="for">${esc(t.for)}</span><b>${esc(t.title)}</b>${t.when ? `<span>${esc(t.when)} 잘 맞아요${bk.length ? ' · ' + esc(bk.join(', ')) : ''}</span>` : bk.length ? `<span>${esc(bk.join(', '))}</span>` : ''}</li>`; }).join('') + '</ul>' +
+      ((ab.talkCareer || []).length ? '<details class="career"><summary>강연 이력 보기</summary><ul>' + ab.talkCareer.map(c => `<li>${esc(c)}</li>`).join('') + '</ul></details>' : '') +
+      '</div></div>';
+    const gradesHtml = '<div class="grades">' + pages.filter(pg => pg.k.startsWith('g-') && pg.k !== 'g-일반').map(pg => `<a href="../${encodeURI(pg.p)}/">${esc((tg.find(t => 'g-' + t.name === pg.k) || {}).short || pg.h)}<span>${pg.books.length}권</span></a>`).join('') +
+      '</div><a class="btn line" href="../#books">주제로 찾기 · 전체 작품</a>';
+    fs.mkdirSync(path.join(out, 'teacher'), { recursive: true });
+    fs.writeFileSync(path.join(out, 'teacher', 'index.html'), noPh(fs.readFileSync(P('src', 'teacher.html'), 'utf8')
+      .replace('{{OG}}', () => ogTags({ type: 'website', title: `선생님께 · ${site.author} 작가 활동지·강연`, desc: `책별 독서 활동지, 작가 초청 강연 문의, 새 책·새 활동지 소식`, pagePath: 'teacher/', img: 'site.jpg' }))
+      .replaceAll('{{AUTHOR}}', esc(site.author))
+      .replace('{{SHEETS}}', () => sheetsHtml)
+      .replace('{{TALK}}', () => talkHtml)
+      .replace('{{STIBEE}}', () => esc(T.news || CH.news))
+      .replace('{{BOOK_N}}', String(pages.filter(pg => pg.k.startsWith('g-') && pg.k !== 'g-일반').reduce((n, pg) => n + pg.books.length, 0))).replace('{{GRADES}}', () => gradesHtml)
+      .replace('{{OTHER}}', () => T.other ? `<p class="other">${esc(T.other.name)} 작가의 책은 <a href="${esc(T.other.url)}">${esc(T.other.url.replace(/^https?:\/\/|\/$/g, ''))}</a>에서 볼 수 있어요</p>` : '')));
   }
   // 수업 자료 파일 (2026-11-25): data/files/<slug>/ → <서가>/files/ (활동지 PDF 등, 누구나 받게. materials의 href가 가리킨다)
   { const fsrc = P('data', 'files', site.slug); if (fs.existsSync(fsrc)) {

@@ -104,6 +104,16 @@ h3{font-size:var(--fs-2);font-weight:700;color:var(--muted);margin:20px 0 8px}
 .other{margin:36px 0 0;font-size:var(--fs-3);text-align:center}
 .other a{color:var(--green-deep);text-decoration:underline;text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center}
 .sign{font-size:var(--fs-2);color:var(--muted);text-align:center;margin:20px 0 0}
+/* 출판사가 만든 활동지: 우리 것(흰 면)과 달리 테두리만, 표지는 작게, 바깥으로 나가는 표시 */
+.pubs{margin-top:36px;padding-top:24px;border-top:1.5px dashed var(--hair)}
+.ph{font-size:var(--fs-4);font-weight:900;color:var(--ink);margin:0 0 6px}
+h4{font-size:var(--fs-2);font-weight:700;color:var(--muted);margin:18px 0 8px}
+.pub .sh{grid-template-columns:48px 1fr;background:transparent;box-shadow:none;border:1.5px solid var(--hair);min-height:84px;padding:10px 12px}
+.pub .sh img{width:48px}
+.pub .sh .go{color:var(--ink)}
+.pub .gos{display:flex;gap:0 18px;flex-wrap:wrap}
+.pub .gos .go{min-height:44px;margin-top:0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px}
+@media (hover:hover){.pub a.sh:hover{border-color:var(--muted)}.pub .gos .go:hover{text-decoration-color:var(--orange)}}
 
 @media (max-width:699px){.lead,.tin>p,.news p,.sub{font-size:18px}}
 @media (min-width:700px){
@@ -139,6 +149,7 @@ h3{font-size:var(--fs-2);font-weight:700;color:var(--muted);margin:20px 0 8px}
 <p class="sub">책마다 선생님 안내문이 함께 들어 있어요.</p>
 {{SHEETS}}
 <p class="free">학교·도서관 수업에 자유롭게 쓰시고, 필요한 만큼 인쇄하셔도 돼요.</p>
+{{PUBS}}
 </section>
 
 <section id="talk" aria-labelledby="hTalk">

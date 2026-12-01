@@ -43,6 +43,28 @@
     "extra": [
       { "book": "9788968971464", "path": "onemore/dl/sheet", "meta": "수업 활동지 · 교사용 해설은 책 소개 쪽에" }
     ],
+    "publisher": [
+      { "book": "9791187427254", "path": "수업/출판사/진짜거짓말", "href": "https://image.aladin.co.kr/product/ProductDoc/2024/BookGuide_103815839.hwp", "meta": "독서 지도안 · 초등 4학년 · HWP" },
+      { "book": "9791187427087", "path": "수업/출판사/슈퍼히어로우리아빠", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/31_33274059.pdf", "meta": "독서 수업 지도안(교사용) · 초등 4학년 · PDF" },
+      { "book": "9791189239435", "path": "수업/출판사/늙은아이들", "href": "https://image.aladin.co.kr/product/ProductDoc/2024/BookReport_256147264.hwp", "meta": "독서 수업 지도안 · 초등 6학년 · HWP" },
+      { "book": "9788937837944", "path": "수업/출판사/우리반욕킬러", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/47148977.pdf", "meta": "독서 활동지 · PDF" },
+      { "book": "9791164136872", "path": "수업/출판사/방과후슈퍼초능력클럽", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/47149016.pdf", "meta": "독서 활동지 · PDF" },
+      { "book": "9791164137961", "path": "수업/출판사/방과후초능력클럽", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/47149051.pdf", "meta": "독서 활동지 · PDF" },
+      { "book": "9791164137954", "path": "수업/출판사/저책은절대", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/47149026.pdf", "meta": "독서 활동지 · PDF" },
+      { "book": "9791188283637", "path": "수업/출판사/바나나가족", "href": "https://image.aladin.co.kr/img/banner/cid/react/K482534699.pdf", "meta": "독후 활동지 · 초등 5학년 · PDF" },
+      { "book": "9791165810436", "path": "수업/출판사/요술화장품", "href": "https://image.aladin.co.kr/img/banner/cid/react/K882633100.pdf", "meta": "독후 활동지 · 초등 2~3학년 · PDF" },
+      { "book": "9791188867264", "path": "수업/출판사/너는커서뭐될래", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/48067590.pdf", "meta": "독후 활동지 · PDF" },
+      { "book": "9788963012469", "path": "수업/출판사/나무가족", "href": "https://image.aladin.co.kr/product/ProductDoc/2025/BookGuide_276602961.pdf", "meta": "독서 지도안 · PDF" },
+      { "book": "9788957072349", "path": "수업/출판사/내일은슈퍼리치", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/62480083.pdf", "meta": "독후 활동 노트 · PDF" },
+      { "book": "9788957078617", "path": "수업/출판사/내일은슈퍼리치2", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/47206558.pdf", "meta": "독후 활동지 · PDF" },
+      { "book": "9788957072691", "path": "수업/출판사/화투쳐주는아이", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/62493703.pdf", "meta": "독서 지도안 · PDF" },
+      { "book": "9788957077757", "path": "수업/출판사/가장가난한편의점", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/53698413.pdf", "meta": "독후 활동지 · PDF" },
+      { "book": "9788957073018", "path": "수업/출판사/바퀴달린강아지", "href": "https://image.yes24.com/images/00_Event/2020/0429Elementary/62481476.pdf", "meta": "독서 지도안 · PDF" },
+      { "book": "9788911732012", "path": "수업/출판사/무엇이든", "href": "https://image.aladin.co.kr/product/ProductDoc/2026/BookReport_406642558.pdf", "meta": "독서 활동지 · PDF" },
+      { "book": "9791167552921", "path": "수업/출판사/푸하하달리기클럽", "href": "https://woorischool.co.kr/board/resources/56", "meta": "독후 활동지 교사용·학생용 · 출판사 자료실" },
+      { "book": "9791167553416", "path": "수업/출판사/푸하하여름", "href": "https://image.aladin.co.kr/product/ProductDoc/2025/BookGuide_369325954.pdf", "meta": "독후 활동지 · PDF", "label": "교사용", "more": [{ "path": "수업/출판사/푸하하여름-학생용", "href": "https://image.aladin.co.kr/product/ProductDoc/2025/BookReport_369325954.pdf", "label": "학생용" }] },
+      { "book": "9791175140097", "path": "수업/출판사/귀신을만나는", "href": "http://www.visionbp.co.kr/bbs/board.php?tbl=news&mode=VIEW&num=115", "meta": "독서 지도안·독후 활동지 · 출판사 누리집" }
+    ],
     "fee": "강연료는 기관 기준에 맞춰 문의 주시면 안내해 드려요.",
     "other": { "name": "김민성", "url": "https://kimms.kr/" }
   },

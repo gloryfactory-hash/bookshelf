@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>선생님께 · {{AUTHOR}} 작가 활동지·강연·소식</title>
+<title>수업 자료 · {{AUTHOR}} 작가 활동지·강연·소식</title>
 {{OG}}
 <meta name="description" content="{{AUTHOR}} 작가의 책으로 수업하실 선생님·사서를 위한 쪽. 독서 활동지, 작가 초청 강연 문의, 새 책·새 활동지 소식을 한곳에 모았어요.">
 <style>
@@ -115,6 +115,10 @@ h4{font-size:var(--fs-2);font-weight:700;color:var(--muted);margin:18px 0 8px}
 .pub .gos .go{min-height:44px;margin-top:0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px}
 @media (hover:hover){.pub a.sh:hover{border-color:var(--muted)}.pub .gos .go:hover{text-decoration-color:var(--orange)}}
 
+/* 책 상세에서 건너온 자리 (2026-12-02 시안) */
+.sheets li{scroll-margin-top:64px}
+.sheets li:target .sh{outline:2.5px solid var(--orange-deep);outline-offset:3px}
+
 @media (max-width:699px){.lead,.tin>p,.news p,.sub{font-size:18px}}
 @media (min-width:700px){
   h1{font-size:48px}
@@ -135,7 +139,7 @@ h4{font-size:var(--fs-2);font-weight:700;color:var(--muted);margin:18px 0 8px}
   <a href="../">{{AUTHOR}} 서가 →</a>
 </header>
 
-<h1>선생님께</h1>
+<h1>수업 자료</h1>
 <p class="lead">{{AUTHOR}} 작가의 책으로 교실과 도서관에서 수업하실 수 있게 활동지와 강연 안내를 모았어요.</p>
 <nav class="jump" aria-label="이 쪽 바로가기">
   <a href="#sheets">활동지</a>

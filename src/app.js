@@ -133,11 +133,18 @@ const Y0 = Math.min(...BOOKS.map(b => b.y)), Y1 = NEWEST + 1;
 
 /* ---------- caption ---------- */
 const capEls = { title: $('mTitle'), sub: $('mSub'), year: $('mYear') };
+// 수업 자료 쪽(teacher/)의 그 책 자리: 출판사 활동지만 있는 책은 #tp-, 나머지는 #t-
+function tHref(b) {
+  const T = SITE.teacher, ours = (SITE.materials || []).some(m => m.book === b.isbn || m.book === b.id) || (T.ours || []).includes(b.id);
+  return 'teacher/#' + (!ours && T.pub.includes(b.id) ? 'tp-' : 't-') + b.id;
+}
 function setCaption(i, dir) {
   const b = BOOKS[i];
   const tx = { title: ['ctitle', b.title], sub: ['csub', b.one], year: ['cyear', b.y + ' — ' + b.tgt] };
   for (const k in capEls) {
     const m = capEls[k], n = el('span', tx[k][0], tx[k][1]), olds = [...m.children];
+    // 수업 자료가 있는 책이면 연도 줄 끝에 작은 표시(2026-12-02 시안). 그 책 자리로 바로 간다
+    if (k === 'year' && SITE.teacher && SITE.teacher.books.includes(b.id)) { const a = el('a', 'ctag', '수업 자료 있음'); a.href = tHref(b); n.append(a); }
     m.append(n);
     if (RM.matches || !dir) { olds.forEach(o => o.remove()); continue; }
     n.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: 'translateY(0)' }], { duration: 650, easing: EASE, fill: 'both' });
@@ -630,6 +637,14 @@ function fillDetail(b) {
   if (mat) {
     const a = el('a', null, mat.label); a.href = mat.path + '/'; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', mat.label + ' (새 창)');
     matBox.append(el('h3', null, '수업 자료'), a); if (mat.note) matBox.append(el('p', null, mat.note));
+  }
+  // '선생님께' 쪽의 그 책 자리로 (2026-12-02 시안): 우리 자료가 없고 출판사 활동지만 있는 책은 단추로, 우리 자료가 있는 책은 한 줄로
+  const T = SITE.teacher;
+  if (T && T.books.includes(b.id)) {
+    const pubOnly = !mat && T.pub.includes(b.id) && !(T.ours || []).includes(b.id);
+    const a = el('a', null, mat ? '수업 자료 쪽에서 강연·다른 활동지 보기' : pubOnly ? '출판사 활동지 받기' : '수업 활동지 받기'); a.href = 'teacher/#' + (pubOnly ? 'tp-' : 't-') + b.id;
+    if (mat) { a.className = 'tl2'; matBox.append(a); }
+    else matBox.append(el('h3', null, '수업 자료'), a, el('p', null, pubOnly ? '책을 낸 출판사가 만든 활동지예요. 수업 자료 쪽에서 받을 수 있어요.' : '수업 자료 쪽에서 활동지와 강연 안내를 함께 볼 수 있어요.'));
   }
   // 방명록 한 줄 (2026-11-19 회의록): 책을 다 읽은 사람이 바로 남기게. 책 제목을 넘겨 글 첫머리에 채운다
   const gbBox = $('dGb'); gbBox.textContent = '';

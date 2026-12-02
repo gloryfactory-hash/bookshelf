@@ -12,5 +12,6 @@
   "recentCount": 12,
   "favicon": "📕",
   "note": "책 정보와 표지는 출판사 및 서점 자료 기준",
-  "draft": true
+  "draft": true,
+  "external": "https://kimms.kr/"
 }

@@ -70,7 +70,8 @@ function whoTabs(site, sites) {
   return CH.authors.map(slug => sites.find(s => s.slug === slug)).filter(Boolean).map(s => {
     const cls = s.color === 'green' ? 'km' : 'lj';
     if (s.slug === site.slug) return `<a class="${cls}" href="./" aria-current="page"><i></i>${esc(s.author)}</a>`;
-    if (s.draft) return ''; // 아직 공개 전인 서가는 탭을 숨긴다 (2026-11-08)
+    // 아직 공개 전인 서가는 탭을 숨긴다 (2026-11-08). 다른 곳에 서가가 따로 있으면(external) 그리로 (2026-12-02, 김민성 → kimms.kr)
+    if (s.draft) return s.external ? `<a class="${cls}" href="${esc(s.external)}"><i></i>${esc(s.author)}</a>` : '';
     return `<a class="${cls}" href="../${esc(s.slug)}/"><i></i>${esc(s.author)}</a>`;
   }).join('');
 }
@@ -255,7 +256,11 @@ for (const site of sites) {
     return { ...m, path: p, label: m.label || '수업 자료 받기' };
   });
   const matOf = b => mats.find(m => m.book === b.isbn || m.book === b.id) || null;
-  const siteData = { pages: pages.map(({ books: _b, ...p }) => p), runner: !!site.runner, lead: site.leadBook ? shareBookOf(site, list).id : null, besideLead: site.besideLead ? (list.find(b => b.isbn === site.besideLead || b.id === site.besideLead) || {}).id || null : null, author: site.author, spineName: site.spineName || site.author, recentYears: site.recentYears || 2, recentCount: site.recentCount || null, note: site.note || '', guestbook: !!site.guestbook, materials: mats.map(({ href: _h, ...m }) => m), landings: (site.landings || []).map(m => { if (!list.some(b => b.isbn === m.book || b.id === m.book)) throw new Error('특별 페이지의 책을 못 찾음: ' + m.book); return { book: m.book, path: String(m.path).replace(/^\/+|\/+$/g, ''), label: m.label || '특별 페이지 보기', note: m.note || '' }; }), targets: vocab.targets, keywords: vocab.keywords };
+  // 첫 화면 → '선생님께' 길 (2026-12-02 시안, 지휘 세션 부탁): 활동지가 있는 책(우리 것 + teacher.extra + teacher.publisher, 겹침 하나로)
+  const tBooks = site.teacher ? [...new Set([...mats, ...(site.teacher.extra || []), ...(site.teacher.publisher || [])]
+    .map(m => (list.find(x => x.isbn === m.book || x.id === m.book) || {}).id).filter(Boolean))] : [];
+  const tPub = new Set(site.teacher ? (site.teacher.publisher || []).map(m => (list.find(x => x.isbn === m.book || x.id === m.book) || {}).id) : []);
+  const siteData = { pages: pages.map(({ books: _b, ...p }) => p), runner: !!site.runner, lead: site.leadBook ? shareBookOf(site, list).id : null, besideLead: site.besideLead ? (list.find(b => b.isbn === site.besideLead || b.id === site.besideLead) || {}).id || null : null, author: site.author, spineName: site.spineName || site.author, recentYears: site.recentYears || 2, recentCount: site.recentCount || null, note: site.note || '', guestbook: !!site.guestbook, teacher: tBooks.length ? { books: tBooks, pub: [...tPub], ours: (site.teacher.extra || []).map(m => (list.find(x => x.isbn === m.book || x.id === m.book) || {}).id) } : null, materials: mats.map(({ href: _h, ...m }) => m), landings: (site.landings || []).map(m => { if (!list.some(b => b.isbn === m.book || b.id === m.book)) throw new Error('특별 페이지의 책을 못 찾음: ' + m.book); return { book: m.book, path: String(m.path).replace(/^\/+|\/+$/g, ''), label: m.label || '특별 페이지 보기', note: m.note || '' }; }), targets: vocab.targets, keywords: vocab.keywords };
   const html = tpl
     .replaceAll('{{TITLE}}', esc(site.title))
     .replaceAll('{{DESCRIPTION}}', esc(site.description || `${site.author} 작가의 작품 ${list.length}권을 대상 학년과 주제로 찾아볼 수 있는 서가`))
@@ -274,8 +279,11 @@ for (const site of sites) {
     .replace('{{TAGLINE}}', () => `<div class="ttl"><h1>${site.role ? `<span class="role">${esc(site.role)}</span>` : ''}${esc(site.author)}</h1>` +
       (site.tagline ? `<p><b>${esc(site.tagline[0])}</b>${esc(site.tagline[1] || '')}</p>` : '') + '</div>')
     .replace('{{NAV_ABOUT}}', () => site.about ? '<button id="navAbout" aria-pressed="false">작가 소개</button>' : '')
+    .replace('{{GR_TEACHER}}', () => site.teacher ? `<a class="gt" href="teacher/"><span>수업 자료</span> 활동지와 강연 안내 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>` : '')
+    .replace('{{GR_CLASS}}', () => site.teacher ? ' has-t' : '')
     .replace('{{FOOT_GB}}', () => site.guestbook ? '<a class="gb" href="guestbook/"><img src="guestbook/face.webp?v=' + VER + '" alt="" width="24" height="24">방명록</a>' : '')
-    .replace('{{FOOT_TALK}}', () => site.about?.contact ? '<a class="talk" href="#contact">강연 문의</a>' : '')
+    // 수업 자료 쪽이 있는 서가는 '강연 문의' 자리를 '수업 자료·강연'으로(2026-12-02 시안. 그 쪽에 강연 문의 단추가 있다)
+    .replace('{{FOOT_TALK}}', () => site.teacher ? '<a class="talk" href="teacher/">수업 자료<span class="mh">·강연</span></a>' : site.about?.contact ? '<a class="talk" href="#contact">강연 문의</a>' : '')
     .replace('{{ABOUT}}', () => aboutHtml(site, list, photo))
     .replaceAll('{{VER}}', VER)
     .replace('{{BOOKS_JSON}}', () => safeJson(data))
@@ -443,7 +451,7 @@ for (const site of sites) {
     });
     const tg = vocab.targets, groups = tg.map(t => [t, items.filter(i => i.b.tgt === t.name)]).filter(([, a]) => a.length);
     const sheetsHtml = groups.map(([t, a]) => (groups.length > 1 ? `<h3>${esc(t.label)}</h3>` : '') + '<ul class="sheets">' + a.map(({ b, p, meta }) =>
-      `<li><a class="sh" href="../${encodeURI(p)}/"><img src="../covers/${b.id}-s.webp?v=${VER}" alt="" width="64" loading="lazy"><div><b>${esc(b.title)}</b><span class="m">${esc(meta)}</span><span class="go">활동지 받기 ${arrow}</span></div></a></li>`).join('') + '</ul>').join('');
+      `<li id="t-${b.id}"><a class="sh" href="../${encodeURI(p)}/"><img src="../covers/${b.id}-s.webp?v=${VER}" alt="" width="64" loading="lazy"><div><b>${esc(b.title)}</b><span class="m">${esc(meta)}</span><span class="go">활동지 받기 ${arrow}</span></div></a></li>`).join('') + '</ul>').join('');
     // 출판사가 만든 활동지 (2026-12-01, 사용자 "넣어"): teacher.publisher = [{ book, path, href, meta, label?, more?: [{ path, href, label }] }].
     //   파일은 올리지 않고 링크만. 수업 자료처럼 <서가>/<path>/ 넘김 쪽을 거친다(주소가 바뀌면 href만 고치고, 방문 통계에 쌓인다)
     const go = (p, href, b) => { const d = path.join(out, ...p.split('/')); fs.mkdirSync(d, { recursive: true });
@@ -462,8 +470,8 @@ for (const site of sites) {
       pgroups.map(([t, a]) => (pgroups.length > 1 ? `<h4>${esc(t.label)}</h4>` : '') + '<ul class="sheets pub">' + a.map(({ b, links, meta }) => {
         const m = `<span class="m">${pubOf(b) ? esc(pubOf(b)) + ' · ' : ''}${esc(meta)}</span>`;
         return links.length === 1
-          ? `<li><a class="sh" href="../${encodeURI(links[0].p)}/" rel="nofollow"><img src="../covers/${b.id}-s.webp?v=${VER}" alt="" width="48" loading="lazy"><div><b>${esc(b.title)}</b>${m}<span class="go">출판사 자료 받기 ${ext}</span></div></a></li>`
-          : `<li><div class="sh"><img src="../covers/${b.id}-s.webp?v=${VER}" alt="" width="48" loading="lazy"><div><b>${esc(b.title)}</b>${m}<span class="gos">${links.map(l => `<a class="go" href="../${encodeURI(l.p)}/" rel="nofollow">${l.label ? esc(l.label) + ' ' : ''}받기 ${ext}</a>`).join('')}</span></div></div></li>`;
+          ? `<li id="tp-${b.id}"><a class="sh" href="../${encodeURI(links[0].p)}/" rel="nofollow"><img src="../covers/${b.id}-s.webp?v=${VER}" alt="" width="48" loading="lazy"><div><b>${esc(b.title)}</b>${m}<span class="go">출판사 자료 받기 ${ext}</span></div></a></li>`
+          : `<li id="tp-${b.id}"><div class="sh"><img src="../covers/${b.id}-s.webp?v=${VER}" alt="" width="48" loading="lazy"><div><b>${esc(b.title)}</b>${m}<span class="gos">${links.map(l => `<a class="go" href="../${encodeURI(l.p)}/" rel="nofollow">${l.label ? esc(l.label) + ' ' : ''}받기 ${ext}</a>`).join('')}</span></div></div></li>`;
       }).join('') + '</ul>').join('') + '<p class="free">쓰실 수 있는 범위는 출판사마다 달라요. 파일 안의 안내를 따라 주세요.</p></div>';
     const ab = site.about || {}, ct = ab.contact || {}, tp = photo.talk[0];
     const talkHtml = `<div class="talk">${tp ? `<img src="../assets/${tp.file}?v=${VER}" alt="${esc(tp.alt || '')}" width="${tp.w}" height="${tp.h}" loading="lazy">` : ''}<div class="tin">` +
@@ -479,7 +487,7 @@ for (const site of sites) {
       '</div><a class="btn line" href="../#books">주제로 찾기 · 전체 작품</a>';
     fs.mkdirSync(path.join(out, 'teacher'), { recursive: true });
     fs.writeFileSync(path.join(out, 'teacher', 'index.html'), noPh(fs.readFileSync(P('src', 'teacher.html'), 'utf8')
-      .replace('{{OG}}', () => ogTags({ type: 'website', title: `선생님께 · ${site.author} 작가 활동지·강연`, desc: `책별 독서 활동지, 작가 초청 강연 문의, 새 책·새 활동지 소식`, pagePath: 'teacher/', img: 'site.jpg' }))
+      .replace('{{OG}}', () => ogTags({ type: 'website', title: `수업 자료 · ${site.author} 작가 활동지·강연`, desc: `책별 독서 활동지, 작가 초청 강연 문의, 새 책·새 활동지 소식`, pagePath: 'teacher/', img: 'site.jpg' }))
       .replaceAll('{{AUTHOR}}', esc(site.author))
       .replace('{{SHEETS}}', () => sheetsHtml).replace('{{PUBS}}', () => pubHtml)
       .replace('{{TALK}}', () => talkHtml)

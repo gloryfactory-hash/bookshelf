@@ -546,13 +546,13 @@ button{background:none;border:0;padding:0}
 }
 
 /* 휴대폰 글자 키움 대응 (2026-11-10, 안드로이드 글꼴 크기·삼성 인터넷·페이스북 앱 브라우저. 1.5배까지 겹치지 않게).
-   머리줄은 줄바꿈 없이, 넘치면 '부부작당' → 권수 순서로 뺀다(app.js fitTop). 첫 화면은 app.js fitHome이 실제 높이를 재서
+   머리줄은 줄바꿈 없이, 넘치면 권수 → '부부작당' 순서로 뺀다(app.js fitTop. 2026-12-02 순서 바꿈: 이름은 남긴다). 첫 화면은 app.js fitHome이 실제 높이를 재서
    단추·트랙·학년 줄을 아래부터 쌓고, 모자라면 진열대 책을 줄인다(가안). 기본 글자 크기에서는 지금과 같다. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:767px){
   .top,.top *{white-space:nowrap}
-  .top.t1 .brand .bb{display:none}
-  .top.t2 .nav .n{display:none}
+  .top.t1 .nav .n{display:none}
+  .top.t2 .brand .bb{display:none}
   .ttl{white-space:normal;width:calc(100vw - 32px);text-wrap:balance;word-break:keep-all}
   .kan.off{display:none} /* 책을 줄여야 할 만큼 글자가 크면 배경 큰 글자가 캡션을 가려서 뺀다 */
   .ctitle,.csub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}

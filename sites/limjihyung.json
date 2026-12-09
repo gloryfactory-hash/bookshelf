@@ -82,7 +82,7 @@
     "photos": [
       { "src": "data/media/limjihyung/portrait.jpg", "alt": "임지형 작가", "at": "intro" },
       { "src": "data/media/limjihyung/marathon.jpg", "alt": "방콕 마라톤에서 손을 흔들며 달리는 임지형 작가", "at": "run" },
-      { "src": "data/media/limjihyung/talk2.jpg", "alt": "마이크를 들고 강연하는 임지형 작가", "at": "talk" }
+      { "src": "data/media/limjihyung/talk2.jpg", "alt": "국립어린이청소년도서관 「생각나눔터」에서 청소년들과 이야기 나누는 임지형 작가", "at": "talk" }
     ],
     "talkPhotos": [
       { "src": "data/media/limjihyung/talk-wide.jpg", "alt": "초등학교 작가와의 만남에서 아이들에게 이야기하는 임지형 작가", "mobileOnly": true },

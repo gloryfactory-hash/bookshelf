@@ -335,8 +335,8 @@ button{background:none;border:0;padding:0}
 @media (prefers-reduced-motion:reduce){.aframe img{transition:none}}
 /* 휴대폰에서만 쓰는 사진(달리기 꼭지 위 사진, 강연 사진 줄의 첫 장) */
 .aphoto-m,.tphotos .m{display:none}
-.tphotos{margin:18px 0 24px}
-.tphotos figure{margin:0}
+.tphotos{display:flex;gap:12px;margin:18px 0 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.tphotos figure{margin:0;flex:0 0 46%;scroll-snap-align:start}
 .tphotos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
 .atext{max-width:640px;padding-top:2vh;word-break:keep-all}
 .akick{margin:0 0 18px;font-weight:700;font-size:var(--fs-2);letter-spacing:0;color:var(--accent)}

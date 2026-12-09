@@ -82,11 +82,20 @@
     "photos": [
       { "src": "data/media/limjihyung/portrait.jpg", "alt": "임지형 작가", "at": "intro" },
       { "src": "data/media/limjihyung/marathon.jpg", "alt": "방콕 마라톤에서 손을 흔들며 달리는 임지형 작가", "at": "run" },
-      { "src": "data/media/limjihyung/talk.jpg", "alt": "초등학교 작가와의 만남에서 아이들에게 이야기하는 임지형 작가", "at": "talk" }
+      { "src": "data/media/limjihyung/talk2.jpg", "alt": "마이크를 들고 강연하는 임지형 작가", "at": "talk" }
     ],
     "talkPhotos": [
       { "src": "data/media/limjihyung/talk-wide.jpg", "alt": "초등학교 작가와의 만남에서 아이들에게 이야기하는 임지형 작가", "mobileOnly": true },
-      { "src": "data/media/limjihyung/sign.jpg", "alt": "강연을 마치고 아이의 책에 사인하는 임지형 작가" }
+      { "src": "data/media/limjihyung/sign.jpg", "alt": "강연을 마치고 아이의 책에 사인하는 임지형 작가" },
+      { "src": "data/media/limjihyung/lec-vitamin.jpg", "alt": "초등학교 체육관 「임지형 작가와의 만남」" },
+      { "src": "data/media/limjihyung/lec-hands.jpg", "alt": "강당 가득 손을 든 아이들과 함께" },
+      { "src": "data/media/limjihyung/lec-seorak.jpg", "alt": "설악초등학교 · 『유튜브 스타 금은동』으로 만나는 크리에이터 이야기" },
+      { "src": "data/media/limjihyung/lec-icando.jpg", "alt": "「나도 할 수 있어요」 · 하루 10분 독서, 5줄 글쓰기, 5분 달리기" },
+      { "src": "data/media/limjihyung/lec-resident.jpg", "alt": "2025 문학 상주작가 · 『우리 반 욕킬러』 함께 읽기" },
+      { "src": "data/media/limjihyung/lec-gwanghwamun.jpg", "alt": "2026 광화문 가족 동행 축제 무대" },
+      { "src": "data/media/limjihyung/lec-youth.jpg", "alt": "국립어린이청소년도서관 청소년 독서동아리 「생각나눔터」" },
+      { "src": "data/media/limjihyung/lec-may.jpg", "alt": "『다시 피는 오월』 북토크" },
+      { "src": "data/media/limjihyung/lec-sign.jpg", "alt": "강연을 마치고 아이들 책에 사인하는 임지형 작가" }
     ],
     "quote": "동화는 아이들에게는 성장제, 어른들에게는 치료제예요.",
     "lead": "아이의 하루를 아이의 눈높이로 들여다보는 이야기꾼, 임지형 작가예요.",

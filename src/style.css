@@ -363,6 +363,7 @@ button{background:none;border:0;padding:0}
 @keyframes ar-tk{to{background-position:-72px 0}}
 @media (prefers-reduced-motion:reduce){.arun .artk,.arun .arme .rn{animation:none!important}.arun .arme .sw{display:none!important}}
 .arun h2,.asec h2{margin:0 0 14px;font-family:var(--serif);font-weight:700;font-size:var(--fs-4);line-height:1.3;letter-spacing:0;color:var(--ink)} /* 꼭지 제목을 눈에 띄게 (2026-12-09, 사용자 "눈에 들어오지가 않아") */
+.arun h2::before,.asec h2::before{content:"";display:inline-block;width:5px;height:.92em;margin-right:10px;border-radius:2px;background:var(--me);vertical-align:-.1em} /* 주황 막대 (2026-12-09) */
 .arun p{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--fs-4);line-height:1.7;color:var(--ink)}
 .asec{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule)}
 .anote{margin:0 0 6px;font-size:var(--fs-3);line-height:1.6;color:var(--muted)}

@@ -101,7 +101,7 @@ function aboutHtml(site, list, photo) {
     ${side.length ? `<figure class="aphoto"><div class="aframe">${side.map((p, i) => img(p, i > 0).replace('<img ', `<img data-at="${esc(p.at || 'intro')}"${i ? '' : ' class="on"'} `)).join('')}</div><figcaption>${esc(side[0].alt)}</figcaption></figure>` : ''}
     <div class="atext">
       <p class="akick">작가 소개</p>
-      <h1 class="aquote" id="aTitle">“${esc(a.quote)}”</h1>
+      <h1 class="aquote" id="aTitle"><span class="hq">“</span>${esc(a.quote)}”</h1>
       <p class="alead">${esc(a.lead)}</p>
       <ul class="astats">${stats.map(([n, l]) => `<li><b>${esc(n)}</b>${esc(l)}</li>`).join('')}</ul>${c.email || c.form ? '<p class="ajump"><button type="button" data-jump="contact">강연·북토크 문의하기 ↓</button></p>' : ''}
       <div class="abio">${(a.bio || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>
@@ -123,7 +123,7 @@ function staticDetail(h, b, topicHref = () => null, mat = null) {
   const fill = (open, inner) => { if (!h.includes(open + '</')) throw new Error('상세 칸 자리를 못 찾음: ' + open); h = h.replace(open + '</', () => open + inner + '</'); };
   fill('<span class="dsub" id="dSub">', esc(b.tgt + ' / ' + b.cat + (b.series ? ' / ' + b.series + ' 시리즈' : '')));
   fill('<h2 class="dtitle" id="dTitle">', esc(b.title));
-  fill('<p class="done" id="dOne">', esc(b.one));
+  fill('<p class="done" id="dOne">', esc(b.one).replace(/^(“|&quot;|‘|&#39;|"|')/, '<span class="hq">$1</span>'));
   fill('<div class="dkw" id="dKw">', b.kw.map(k => topicHref(k) ? `<a href="${esc(topicHref(k))}">${esc(k)}</a>` : `<span>${esc(k)}</span>`).join(''));
   fill('<p class="dsyn" id="dSyn">', esc(b.desc));
   if (b.rec.length) fill('<div class="drec" id="dRec">', '<h3>추천·선정</h3><ul>' + b.rec.map(r => `<li>${esc(r)}</li>`).join('') + '</ul>');

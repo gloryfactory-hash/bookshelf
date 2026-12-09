@@ -58,6 +58,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smooth = x => x * x * (3 - 2 * x);
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
+// 첫 글자가 따옴표면 왼쪽 여백 밖으로 내어 글줄을 맞춘다 (2026-12-09, 사용자 "큰따옴표 때문에 정렬이 틀어진 느낌").
+const hang = (e, t) => { e.textContent = ''; const m = /^[“"‘']/.exec(t || ''); if (m) e.append(el('span', 'hq', m[0]), t.slice(1)); else e.textContent = t ?? ''; return e; };
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
 const stage = $('stage'), shelf = $('shelf'), probe = $('probe');
@@ -363,7 +365,7 @@ function cardFor(b) {
   const c = el('button', 'card'); c.dataset.id = b.id;
   const cv = el('div', 'cvr'); const im = new Image(); im.src = b.thumb; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; cv.append(im);
   const mt = el('div', 'mt', b.tgt + ' / ' + b.y);
-  c.append(cv, el('div', 't', b.title), el('div', 'o', b.one), mt);
+  c.append(cv, el('div', 't', b.title), hang(el('div', 'o'), b.one), mt);
   c.setAttribute('aria-label', `${b.title}, ${b.tgt}, ${b.y}년`);
   c.addEventListener('click', () => go('b-' + b.id));
   return c;
@@ -605,7 +607,7 @@ let opens = 0, lastFocus = null, closeRect = null;
 function fillDetail(b) {
   $('dSub').textContent = b.tgt + ' / ' + b.cat + (b.series ? ' / ' + b.series + ' 시리즈' : '');
   $('dTitle').textContent = b.title;
-  $('dOne').textContent = b.one;
+  hang($('dOne'), b.one);
   const kw = $('dKw'); kw.textContent = '';
   for (const k of b.kw) { const bt = el('button', null, k); bt.addEventListener('click', () => { F.tgt = null; F.kw = k; F.series = null; F.q = ''; $('q').value = ''; go(PAGE.has('k-' + k) ? 'k-' + k : 'books'); }); kw.append(bt); }
   $('dSyn').textContent = b.desc;

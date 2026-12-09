@@ -626,3 +626,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cyear .ctag::before{content:"";position:absolute;inset:-14px -6px}
 @media (hover:hover){.cyear .ctag:hover{background:var(--accent);color:var(--sheet)}}
 .cyear .ctag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 첫머리 따옴표 내어 걸기 (2026-12-09) */
+.hq{display:inline-block;margin-left:-.42em;width:.42em}

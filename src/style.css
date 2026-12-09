@@ -364,7 +364,7 @@ button{background:none;border:0;padding:0}
 .arun h2,.asec h2{margin:0 0 14px;font-weight:700;font-size:var(--fs-2);letter-spacing:0;color:var(--muted)}
 .arun p{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--fs-4);line-height:1.7;color:var(--ink)}
 .asec{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule)}
-.anote{margin:0 0 6px;font-size:var(--fs-2);line-height:1.6;color:var(--muted)}
+.anote{margin:0 0 6px;font-size:var(--fs-3);line-height:1.6;color:var(--muted)}
 .yl{list-style:none;margin:0;padding:0}
 .yl li{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:var(--fs-3);line-height:1.55}
 .yl b{font-weight:700;color:var(--accent);font-feature-settings:"tnum"}
@@ -375,15 +375,15 @@ button{background:none;border:0;padding:0}
 .judge .yl li{font-size:var(--fs-2);color:var(--muted)}
 .talks{list-style:none;margin:0;padding:0}
 .talks li{display:grid;grid-template-columns:8.5em 1fr;column-gap:16px;padding:15px 0;border-bottom:1px solid var(--hair)}
-.talks .for{grid-row:span 3;padding-top:3px;font-weight:700;font-size:var(--fs-2);color:var(--accent)}
-.talks b{font-weight:700;font-size:var(--fs-3);line-height:1.45}
-.talks .when{margin-top:5px;font-size:var(--fs-2);line-height:1.6;color:var(--ink)}
-.talks .with{margin-top:5px;font-size:var(--fs-2);line-height:1.6;color:var(--muted)}
+.talks .for{grid-row:span 3;padding-top:4px;font-weight:700;font-size:15.5px;color:var(--accent)}
+.talks b{font-weight:700;font-size:19px;line-height:1.45} /* 강연 글자 키움 (2026-12-09, 사용자 "폰트가 좀 작은 느낌") */
+.talks .when{margin-top:6px;font-size:var(--fs-3);line-height:1.6;color:var(--ink)}
+.talks .with{margin-top:4px;font-size:15.5px;line-height:1.6;color:var(--muted)}
 .talks .with a{color:var(--ink);border-bottom:1px solid var(--rule)}
 .abio p,.alead{text-wrap:pretty}
 .talks .with a:hover{color:var(--accent);border-color:currentColor}
 .career{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.career li{padding:6px 11px;border:1px solid var(--hair);font-size:var(--fs-2);line-height:1.45} /* 강연 경력 12→14px (2026-11-11, 사용자 "작은 느낌") */
+.career li{padding:7px 12px;border:1px solid var(--hair);font-size:15px;line-height:1.45} /* 강연 경력 12→14px (2026-11-11, 사용자 "작은 느낌") */
 .acontact p{margin:0;font-size:var(--fs-body);line-height:1.7;text-wrap:pretty}
 .ajump{margin:22px 0 0}
 .ajump button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-bottom:1px solid currentColor;background:none;font:inherit;font-weight:700;font-size:var(--fs-3);color:var(--accent);cursor:pointer}

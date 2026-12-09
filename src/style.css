@@ -332,6 +332,7 @@ button{background:none;border:0;padding:0}
 .aframe img.prev{z-index:1;clip-path:inset(0);transition:none}
 .aframe img.on{z-index:2;clip-path:inset(0)}
 .aphoto figcaption,.aphoto-m figcaption,.tphotos figcaption{margin-top:10px;font-size:var(--fs-2);line-height:1.5;color:var(--muted)}
+.tphotos figcaption{font-size:15.5px} /* 2026-12-09 사용자 "여기도 너무 작아" */
 @media (prefers-reduced-motion:reduce){.aframe img{transition:none}}
 /* 휴대폰에서만 쓰는 사진(달리기 꼭지 위 사진, 강연 사진 줄의 첫 장) */
 .aphoto-m,.tphotos .m{display:none}
@@ -361,7 +362,7 @@ button{background:none;border:0;padding:0}
 .arun.go .arme .sw{display:block;animation:rn-sw .44s steps(4) infinite}
 @keyframes ar-tk{to{background-position:-72px 0}}
 @media (prefers-reduced-motion:reduce){.arun .artk,.arun .arme .rn{animation:none!important}.arun .arme .sw{display:none!important}}
-.arun h2,.asec h2{margin:0 0 14px;font-weight:700;font-size:var(--fs-2);letter-spacing:0;color:var(--muted)}
+.arun h2,.asec h2{margin:0 0 14px;font-weight:700;font-size:17.5px;letter-spacing:0;color:var(--muted)}
 .arun p{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--fs-4);line-height:1.7;color:var(--ink)}
 .asec{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule)}
 .anote{margin:0 0 6px;font-size:var(--fs-3);line-height:1.6;color:var(--muted)}

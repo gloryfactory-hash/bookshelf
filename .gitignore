@@ -14,3 +14,4 @@ extras/
 .dev.vars
 방명록_관리열쇠.txt
 .wrangler/
+보고/

@@ -446,7 +446,7 @@ for (const site of sites) {
     const items = [...mats.map(m => ({ book: m.book, path: m.path, meta: m.meta || (m.href ? '수업 영상·활동지 · 구글 드라이브' : '') })), ...(T.extra || [])].map(m => {
       const b = list.find(x => x.isbn === m.book || x.id === m.book); if (!b) throw new Error('선생님께 활동지의 책을 못 찾음: ' + m.book);
       const p = String(m.path).replace(/^\/+|\/+$/g, '');
-      if (!fs.existsSync(path.join(out, ...p.split('/'))) && !fs.existsSync(path.join(ROOT_EXTRAS, site.slug, ...p.split('/')))) throw new Error('선생님께 활동지 주소가 없음: ' + p);
+      if (!fs.existsSync(path.join(out, ...p.split('/'))) && !fs.existsSync(path.join(ROOT_EXTRAS, site.slug, ...p.split('/')))) { if (fs.existsSync(path.join(ROOT_EXTRAS, site.slug))) throw new Error('선생님께 활동지 주소가 없음: ' + p); console.warn(`[${site.slug}] extras/ 폴더가 없어 활동지 주소 확인을 건너뜀: ${p}`); }
       return { b, p, meta: m.meta || '' };
     });
     const tg = vocab.targets, groups = tg.map(t => [t, items.filter(i => i.b.tgt === t.name)]).filter(([, a]) => a.length);
